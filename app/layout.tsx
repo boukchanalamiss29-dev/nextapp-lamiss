@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,7 +28,83 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body>
+
+     <nav className="bg-gradient-to-r from-slate-900 to-slate-800 text-white shadow-lg">
+          <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            
+          
+            <div className="flex items-center gap-3">
+                 <img src="https://cdn-icons-png.flaticon.com/512/346/346167.png" alt="Logo" className="h-6 w-auto" />
+ 
+              <span className="text-xl font-bold tracking-tight">Basma</span>
+            </div>
+
+            
+           <ul className="flex gap-8 text-sm font-medium text-slate-300">
+  <li className="hover:text-white transition-colors cursor-pointer">
+    <Link href="/">Home</Link>
+  </li>
+  <li className="hover:text-white transition-colors cursor-pointer">
+    <Link href="/about">About</Link>
+  </li>
+  <li className="hover:text-white transition-colors cursor-pointer">
+    <Link href="/contact">Contact</Link>
+  </li>
+</ul>
+          </div>
+        </nav>
+
+        
+
+
+        
+        <div className="flex-1 max-w-6xl mx-auto w-full px-6 py-10">
+          {children}
+        </div>
+
+        
+        <footer className="bg-gradient-to-r from-slate-900 to-slate-800 text-slate-400 mt-auto">
+          <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            
+            <div>
+  <div className="flex items-center gap-2 mb-3">
+    <img src="https://cdn-icons-png.flaticon.com/512/346/346167.png" alt="Logo" className="h-6 w-auto" />
+    <span className="text-white font-semibold">Basma</span>
+  </div>
+  <p className="text-sm leading-relaxed">
+    Chaque produit est soigneusement sélectionné pour vous offrir le meilleur rapport qualité-prix.
+  </p>
+</div>
+
+            
+            <div>
+              <h4 className="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Navigation</h4>
+              <ul className="space-y-2 text-sm">
+                <li className="hover:text-white transition-colors cursor-pointer">Home</li>
+                <li className="hover:text-white transition-colors cursor-pointer">About</li>
+                <li className="hover:text-white transition-colors cursor-pointer">Contact</li>
+              </ul>
+            </div>
+
+            
+            <div>
+              <h4 className="text-white font-semibold mb-3 text-sm uppercase tracking-wider">Contact</h4>
+              <ul className="space-y-2 text-sm">
+                <li> basma@gmail.com</li>
+                <li> Tunis, Tunisie</li>
+                <li> +216 20 982 961</li>
+              </ul>
+            </div>
+          </div>
+
+          
+          <div className="border-t border-slate-700 py-4 text-center text-xs text-slate-500">
+             2026 MonSite. Tous droits réservés.
+          </div>
+        </footer>
+        </body>
     </html>
   );
 }
